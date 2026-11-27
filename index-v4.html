@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>استوديو صانع فيديوهات القرآن الكريم - شركة النظام الماسي لتكنولوجيا المعلومات والأنظمة الحاسوبية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-card: #111827;
+            --bg-input: #1f2937;
+            --border-color: #2d3748;
+            --accent-gold: #f59e0b;
+            --accent-emerald: #10b981;
+            --accent-rose: #f43f5e;
+            --accent-blue: #3b82f6;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 12px;
+            line-height: 1.6;
+        }
+
+        .app-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 21px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b, #fde68a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            margin: 3px 0 0;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .credit-pill {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #fbbf24;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .creator-editor-box {
+            max-width: 780px;
+            margin: 10px auto 0;
+            background: #0b101b;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 12px;
+            text-align: right;
+        }
+
+        .creator-editor-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .creator-editor-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .creator-editor-row input[type="text"] {
+            flex: 1;
+            padding: 8px 12px;
+            font-size: 12.5px;
+            border-radius: 9px;
+        }
+
+        .btn-reset-creator {
+            background: #1f2937;
+            color: #fbbf24;
+            border: 1px solid #374151;
+            border-radius: 9px;
+            padding: 8px 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-reset-creator:hover {
+            border-color: var(--accent-gold);
+        }
+
+        /* التبويبات: جميعها بجانب بعضها في صف واحد وحجم مدمج مرتب */
+        .top-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            background: #0b101b;
+            padding: 5px;
+            border-radius: 11px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            padding: 7px 4px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tab-btn span.icon {
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #090d16;
+            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+        }
+
+        .tab-panel {
+            display: none;
+            background: #0e1420;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 16px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #e5e7eb;
+            margin-bottom: 6px;
+        }
+
+        select, input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent-gold);
+            cursor: pointer;
+        }
+
+        input[type="color"] {
+            width: 100%;
+            height: 42px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-input);
+            padding: 3px;
+            cursor: pointer;
+        }
+
+        .file-upload-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 11px;
+            background: #1e293b;
+            border: 1px dashed #64748b;
+            border-radius: 10px;
+            color: #f8fafc;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .file-upload-btn:hover {
+            border-color: var(--accent-gold);
+            background: #263348;
+        }
+
+        .studio-section {
+            background: #070a11;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .stage-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid #283347;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+        }
+
+        .stage-wrapper.ratio-16-9 {
+            aspect-ratio: 16 / 9;
+        }
+
+        .stage-wrapper.ratio-9-16 {
+            max-width: 400px;
+            aspect-ratio: 9 / 16;
+        }
+
+        .stage-wrapper.ratio-1-1 {
+            max-width: 540px;
+            aspect-ratio: 1 / 1;
+        }
+
+        .stage-wrapper.cinema-fullscreen {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: none !important;
+            aspect-ratio: auto !important;
+            z-index: 99999 !important;
+            border-radius: 0 !important;
+            border: none !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000 !important;
+        }
+
+        .stage-wrapper.cinema-fullscreen canvas {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+        }
+
+        canvas#quranCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .center-play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.32);
+            cursor: pointer;
+            transition: opacity 0.25s ease;
+            z-index: 5;
+        }
+
+        .center-play-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .big-play-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(245, 158, 11, 0.92);
+            color: #090d16;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 0 0 10px rgba(245, 158, 11, 0.25);
+            transition: transform 0.2s;
+        }
+
+        .center-play-overlay:hover .big-play-circle {
+            transform: scale(1.08);
+        }
+
+        .overlay-hint {
+            margin-top: 10px;
+            background: rgba(9, 13, 22, 0.85);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fbbf24;
+        }
+
+        .fullscreen-hud {
+            display: none;
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            right: 14px;
+            z-index: 100000;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .stage-wrapper.cinema-fullscreen ~ .fullscreen-hud,
+        .fullscreen-hud.visible {
+            display: flex;
+        }
+
+        .hud-btn {
+            pointer-events: auto;
+            background: rgba(15, 23, 42, 0.88);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+        }
+
+        .fullscreen-bottom-controls {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100000;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 8px 14px;
+            border-radius: 40px;
+            gap: 10px;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .fullscreen-bottom-controls.visible {
+            display: flex;
+        }
+
+        .player-bar {
+            max-width: 960px;
+            margin: 12px auto 0;
+            background: #111827;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        .equalizer {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 14px;
+        }
+
+        .equalizer span {
+            width: 3px;
+            height: 4px;
+            background: var(--accent-emerald);
+            border-radius: 2px;
+            transition: height 0.15s;
+        }
+
+        .equalizer.playing span {
+            animation: eqBounce 0.6s infinite ease-in-out alternate;
+        }
+
+        .equalizer.playing span:nth-child(2) { animation-delay: 0.2s; }
+        .equalizer.playing span:nth-child(3) { animation-delay: 0.4s; }
+        .equalizer.playing span:nth-child(4) { animation-delay: 0.15s; }
+
+        @keyframes eqBounce {
+            0% { height: 4px; }
+            100% { height: 14px; }
+        }
+
+        .timeline-track {
+            width: 100%;
+            height: 8px;
+            background: #1f2937;
+            border-radius: 99px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .timeline-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #f59e0b);
+            transition: width 0.1s linear;
+        }
+
+        .controls-grid {
+            max-width: 960px;
+            margin: 12px auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 8px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 11px;
+            padding: 12px 14px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.15s, opacity 0.2s, background 0.2s;
+            color: #fff;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-play {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .btn-pause {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #090d16;
+        }
+
+        .btn-nav {
+            background: #1f2937;
+            border: 1px solid #374151;
+        }
+
+        .btn-fullscreen {
+            background: #2563eb;
+        }
+
+        .btn-export {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            grid-column: 1 / -1;
+            font-size: 15px;
+            padding: 14px;
+            box-shadow: 0 6px 20px rgba(244, 63, 94, 0.35);
+        }
+
+        .btn-export.recording {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            animation: pulseRec 1.2s infinite;
+        }
+
+        @keyframes pulseRec {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+            50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+        }
+
+        .export-box {
+            display: none;
+            max-width: 960px;
+            margin: 14px auto 0;
+            background: #111827;
+            border: 1px solid #374151;
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .export-box.active {
+            display: block;
+        }
+
+        .export-progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #1f2937;
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .export-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f43f5e, #f59e0b);
+            transition: width 0.2s;
+        }
+
+        /* بطاقة الأذكار بتصميم أنيق ومتناسق */
+        .istighfar-card {
+            max-width: 960px;
+            margin: 14px auto 0;
+            background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.08) 60%, #0b101b 100%);
+            border: 1px solid rgba(245, 158, 11, 0.38);
+            border-radius: 16px;
+            padding: 16px 18px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .istighfar-card.pulse-glow {
+            transform: scale(1.015);
+            border-color: #fbbf24;
+            box-shadow: 0 0 26px rgba(245, 158, 11, 0.4);
+        }
+
+        .istighfar-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .istighfar-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #fbbf24;
+            background: rgba(245, 158, 11, 0.12);
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+
+        .btn-next-dhikr {
+            background: rgba(31, 41, 55, 0.85);
+            color: #cbd5e1;
+            border: 1px solid #374151;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-next-dhikr:hover {
+            border-color: #fbbf24;
+            color: #fbbf24;
+        }
+
+        .istighfar-phrase {
+            font-family: 'Amiri Quran', 'Amiri', serif;
+            font-size: 27px;
+            line-height: 1.85;
+            color: #ffffff;
+            margin: 8px 0 14px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+            transition: opacity 0.2s ease;
+        }
+
+        .istighfar-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-istighfar {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #090d16;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 22px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-istighfar:active {
+            transform: scale(0.95);
+        }
+
+        .istighfar-counter {
+            background: #090d16;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #34d399;
+            padding: 9px 16px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 800;
+            min-width: 110px;
+        }
+
+        .btn-reset-dhikr {
+            background: transparent;
+            color: #9ca3af;
+            border: 1px solid #374151;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-reset-dhikr:hover {
+            color: #fff;
+            border-color: #6b7280;
+        }
+
+        .result-preview {
+            display: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #2d3748;
+            text-align: center;
+        }
+
+        .result-preview.active {
+            display: block;
+        }
+
+        .result-preview video {
+            width: 100%;
+            max-height: 360px;
+            border-radius: 10px;
+            background: #000;
+            margin-bottom: 10px;
+        }
+
+        .meta-info-banner {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #a7f3d0;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .final-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .download-final-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .copy-link-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+
+        .share-video-btn {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+
+        .action-feedback {
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fbbf24;
+            min-height: 18px;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 600px) {
+            .top-tabs {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 4px;
+                padding: 4px;
+            }
+            .tab-btn {
+                padding: 6px 2px;
+                font-size: 10.5px;
+                gap: 2px;
+            }
+            .tab-btn span.icon {
+                font-size: 12px;
+            }
+            .header h1 {
+                font-size: 18px;
+            }
+            .btn {
+                padding: 11px 10px;
+                font-size: 13px;
+            }
+            .creator-editor-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .istighfar-phrase {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>🎬 استوديو صانع فيديوهات القرآن الكريم</h1>
+            <p>إخراج مرئي للآيات مع التلاوة الصوتية، المؤثرات، وتصدير الفيديو</p>
+            <div class="credit-pill" id="creatorPill">شركة النظام الماسي لتكنولوجيا المعلومات والأنظمة الحاسوبية - عبد الحليم القرعاني | هاتف: 0788644542</div>
+
+            <div class="creator-editor-box">
+                <label for="creatorNameInput" class="creator-editor-label">✏️ تخصيص اسم المنشئ والهاتف (يتحدث مباشرة على اللوحة وعلى الفيديو):</label>
+                <div class="creator-editor-row">
+                    <input type="text" id="creatorNameInput" value="شركة النظام الماسي لتكنولوجيا المعلومات والأنظمة الحاسوبية - عبد الحليم القرعاني | هاتف: 0788644542" placeholder="اكتب الاسم ورقم الهاتف ليظهر على الفيديو واللوحة..." />
+                    <button type="button" class="btn-reset-creator" id="resetCreatorBtn">↺ الافتراضي</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- التبويبات الـ 4 بجانب بعضها دائماً -->
+        <div class="top-tabs">
+            <button type="button" class="tab-btn active" data-tab="tab-quran">
+                <span class="icon">📖</span>
+                <span>القرآن</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="tab-sound">
+                <span class="icon">🔊</span>
+                <span>الصوت والحركة</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="tab-style">
+                <span class="icon">🎨</span>
+                <span>المظهر</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="tab-export">
+                <span class="icon">🎞️</span>
+                <span>التصدير</span>
+            </button>
+        </div>
+
+        <!-- تبويب 1: القرآن -->
+        <div class="tab-panel active" id="tab-quran">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="surahSelect">اختر السورة (114 سورة كاملة):</label>
+                    <select id="surahSelect"></select>
+                </div>
+                <div class="form-group">
+                    <label for="reciterSelect">اختر القارئ (قائمة المشايخ الكاملة):</label>
+                    <select id="reciterSelect">
+                        <optgroup label="القراء المشهورون (مرتل ومجوّد)">
+                            <option value="Alafasy_128kbps">مشاري راشد العفاسي</option>
+                            <option value="Abdul_Basit_Murattal_192kbps">عبد الباسط عبد الصمد (مرتل)</option>
+                            <option value="Abdul_Basit_Mujawwad_128kbps">عبد الباسط عبد الصمد (مجوّد)</option>
+                            <option value="MaherAlMuaiqly128kbps">ماهر المعيقلي</option>
+                            <option value="Minshawy_Murattal_128kbps">محمد صديق المنشاوي (مرتل)</option>
+                            <option value="Minshawy_Mujawwad_192kbps">محمد صديق المنشاوي (مجوّد)</option>
+                            <option value="Husary_128kbps">محمود خليل الحصري (مرتل)</option>
+                            <option value="Husary_Mujawwad_128kbps">محمود خليل الحصري (مجوّد)</option>
+                            <option value="Husary_128kbps_Muallim">محمود خليل الحصري (المعلّم)</option>
+                            <option value="Sudais_128kbps">عبد الرحمن السديس</option>
+                            <option value="Shuraim_128kbps">سعود الشريم</option>
+                        </optgroup>
+                        <optgroup label="أئمة الحرمين والمشايخ">
+                            <option value="Yasser_Ad-Dussary_128kbps">ياسر الدوسري</option>
+                            <option value="Nasser_Alqatami_128kbps">ناصر القطامي</option>
+                            <option value="Saad_Al-Ghamdi_128kbps">سعد الغامدي</option>
+                            <option value="Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net">أحمد بن علي العجمي</option>
+                            <option value="Fares_Abbad_64kbps">فارس عباد</option>
+                            <option value="Muhammad_Jibreel_128kbps">محمد جبريل</option>
+                            <option value="Muhammad_Ayyoub_128kbps">محمد أيوب</option>
+                            <option value="Ali_Jaber_64kbps">علي جابر</option>
+                            <option value="Abdullah_Basfar_192kbps">عبد الله بصفر</option>
+                            <option value="Abu_Bakr_Ash-Shaatree_128kbps">أبو بكر الشاطري</option>
+                            <option value="Hani_Rifai_192kbps">هاني الرفاعي</option>
+                            <option value="Bandar_Baleelah_128kbps">بندر بليلة</option>
+                            <option value="Abdullah_Matroud_128kbps">عبد الله المطرود</option>
+                            <option value="Abdullah_Awad_Al-Juhany_128kbps">عبد الله عواد الجهني</option>
+                            <option value="Salah_Al_Budair_128kbps">صلاح البدير</option>
+                            <option value="Muhsin_Al_Qasim_192kbps">عبد المحسن القاسم</option>
+                            <option value="Ali_Hajjaj_AlSuesy_128kbps">علي حجاج السويسي</option>
+                            <option value="Mahmoud_Ali_Al_Banna_32kbps">محمود علي البنا</option>
+                            <option value="Mustafa_Ismail_48kbps">مصطفى إسماعيل</option>
+                            <option value="Mohammad_al_Tablaway_128kbps">محمد محمود الطبلاوي</option>
+                            <option value="Khaalid_Abdullaah_al-Qahtaanee_192kbps">خالد عبد الله القحطاني</option>
+                            <option value="khalefa_al_tunaiji_64kbps">خليفة الطنيجي</option>
+                            <option value="Salaah_AbdulRahman_Bukhatir_128kbps">صلاح بو خاطر</option>
+                            <option value="Muhammed_AbdulKareem_128kbps">محمد عبد الكريم</option>
+                            <option value="Sahl_Yassin_128kbps">سهل ياسين</option>
+                            <option value="Ahmed_Neana_128kbps">أحمد نعينع</option>
+                            <option value="Akram_AlAlaqimy_128kbps">أكرم العلاقمي</option>
+                            <option value="Ibrahim_Akhdar_32kbps">إبراهيم الأخضر</option>
+                            <option value="Hudhaify_128kbps">علي بن عبد الرحمن الحذيفي</option>
+                            <option value="Ayman_Sowaid_64kbps">أيمن سويد</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="fromAyah">من الآية:</label>
+                    <input type="number" id="fromAyah" min="1" value="1" />
+                </div>
+                <div class="form-group">
+                    <label for="toAyah">إلى الآية:</label>
+                    <input type="number" id="toAyah" min="1" value="7" />
+                </div>
+            </div>
+        </div>
+
+        <!-- تبويب 2: الصوت والحركة -->
+        <div class="tab-panel" id="tab-sound">
+            <div class="grid-3">
+                <div class="form-group">
+                    <label for="bgEffectSelect">المؤثر البصري:</label>
+                    <select id="bgEffectSelect">
+                        <option value="stars">نجوم هادئة</option>
+                        <option value="waves">أمواج ضوئية</option>
+                        <option value="particles">ذرات نورانية</option>
+                        <option value="none">بدون مؤثر</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="visualizerStyleSelect">شكل الموجة الصوتية:</label>
+                    <select id="visualizerStyleSelect">
+                        <option value="bars">أعمدة متوازنة</option>
+                        <option value="wave">موجة سلسة</option>
+                        <option value="none">مخفية</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="motionSpeedRange">سرعة الحركة: <span id="motionSpeedVal">1.0x</span></label>
+                    <input type="range" id="motionSpeedRange" min="0.2" max="2.5" step="0.1" value="1.0" />
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>خلفية صورة مخصصة (اختياري):</label>
+                    <label for="bgImageInput" class="file-upload-btn">🖼️ اختيار صورة خلفية</label>
+                    <input type="file" id="bgImageInput" accept="image/*" style="display:none;" />
+                </div>
+                <div class="form-group">
+                    <label>ملف صوتي مخصص (اختياري):</label>
+                    <label for="customAudioInput" class="file-upload-btn">🎵 اختيار ملف MP3</label>
+                    <input type="file" id="customAudioInput" accept="audio/*" style="display:none;" />
+                </div>
+            </div>
+        </div>
+
+        <!-- تبويب 3: المظهر والخط -->
+        <div class="tab-panel" id="tab-style">
+            <div class="grid-3">
+                <div class="form-group">
+                    <label for="bgColorInput">لون الخلفية:</label>
+                    <input type="color" id="bgColorInput" value="#070b14" />
+                </div>
+                <div class="form-group">
+                    <label for="textColorInput">لون نص الآية:</label>
+                    <input type="color" id="textColorInput" value="#ffffff" />
+                </div>
+                <div class="form-group">
+                    <label for="accentColorInput">لون الزخرفة والعنوان:</label>
+                    <input type="color" id="accentColorInput" value="#f59e0b" />
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="fontSizeRange">حجم خط الآية: <span id="fontSizeVal">42px</span></label>
+                    <input type="range" id="fontSizeRange" min="24" max="76" step="2" value="42" />
+                </div>
+                <div class="form-group">
+                    <label for="showTafsirSelect">إظهار التفسير المختصر:</label>
+                    <select id="showTafsirSelect">
+                        <option value="on">نعم</option>
+                        <option value="off">لا</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- تبويب 4: التصدير والأبعاد -->
+        <div class="tab-panel" id="tab-export">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="aspectRatioSelect">أبعاد الفيديو:</label>
+                    <select id="aspectRatioSelect">
+                        <option value="9:16">طولي 9:16 (Reels / TikTok / Shorts)</option>
+                        <option value="16:9">عرضي 16:9 (YouTube)</option>
+                        <option value="1:1">مربع 1:1 (Instagram)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="qualitySelect">جودة التصدير:</label>
+                    <select id="qualitySelect">
+                        <option value="high">عالية (30fps)</option>
+                        <option value="balanced">متوازنة (24fps)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- منطقة العرض والتحكم -->
+        <div class="studio-section">
+            <div class="stage-wrapper ratio-9-16" id="stageWrapper">
+                <canvas id="quranCanvas" width="720" height="1280"></canvas>
+                <div class="center-play-overlay" id="centerPlayOverlay">
+                    <div class="big-play-circle">▶</div>
+                    <div class="overlay-hint">اضغط لتشغيل التلاوة وإظهار إشعار الوسائط</div>
+                </div>
+            </div>
+
+            <div class="fullscreen-hud" id="fullscreenHud">
+                <button type="button" class="hud-btn" id="exitFullscreenBtn">✕ خروج من ملء الشاشة</button>
+                <div class="hud-btn" id="hudAyahInfo">سورة الفاتحة — آية 1</div>
+            </div>
+
+            <div class="fullscreen-bottom-controls" id="fullscreenBottomControls">
+                <button type="button" class="hud-btn" id="fsPrevBtn">⏮ السابقة</button>
+                <button type="button" class="hud-btn" id="fsPlayPauseBtn">⏸ إيقاف</button>
+                <button type="button" class="hud-btn" id="fsNextBtn">التالية ⏭</button>
+            </div>
+
+            <div class="player-bar">
+                <div class="status-row">
+                    <div class="status-badge">
+                        <span id="statusText">جاهز للتشغيل</span>
+                        <div class="equalizer" id="equalizer">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div id="timeDisplay">00:00 / 00:00</div>
+                </div>
+                <div class="timeline-track" id="timelineTrack">
+                    <div class="timeline-fill" id="timelineFill"></div>
+                </div>
+            </div>
+
+            <div class="controls-grid">
+                <button type="button" class="btn btn-play" id="playPauseBtn">▶ تشغيل المعاينة</button>
+                <button type="button" class="btn btn-nav" id="prevAyahBtn">⏮ الآية السابقة</button>
+                <button type="button" class="btn btn-nav" id="nextAyahBtn">الآية التالية ⏭</button>
+                <button type="button" class="btn btn-fullscreen" id="fullscreenBtn">⛶ ملء الشاشة</button>
+                <button type="button" class="btn btn-export" id="exportVideoBtn">🎬 تصدير وحفظ الفيديو</button>
+            </div>
+
+            <div class="export-box" id="exportBox">
+                <div id="exportStatusText">جاري تجهيز التسجيل...</div>
+                <div class="export-progress-bar">
+                    <div class="export-progress-fill" id="exportProgressFill"></div>
+                </div>
+                <div class="result-preview" id="resultPreview">
+                    <div class="meta-info-banner" id="resultMetaBanner">تم إنشاء الفيديو بنجاح</div>
+                    <video id="exportedVideoPlayer" controls playsinline></video>
+                    <div class="final-actions-grid">
+                        <a id="downloadFinalLink" class="download-final-btn" download="quran-video.webm">⬇️ تحميل الفيديو</a>
+                        <button type="button" class="download-final-btn copy-link-btn" id="copyVideoLinkBtn">🔗 نسخ الرابط</button>
+                        <button type="button" class="download-final-btn share-video-btn" id="shareVideoBtn">📤 مشاركة</button>
+                    </div>
+                    <div class="action-feedback" id="actionFeedback"></div>
+                </div>
+            </div>
+
+            <!-- بطاقة الأذكار والاستغفار بالتصميم النهائي المرتب -->
+            <div class="istighfar-card" id="istighfarCard">
+                <div class="istighfar-header-row">
+                    <div class="istighfar-title">🕊️ واحة الذكر والاستغفار</div>
+                    <button type="button" class="btn-next-dhikr" id="nextDhikrBtn">تبديل الذكر ↻</button>
+                </div>
+                <div class="istighfar-phrase" id="istighfarPhrase">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ</div>
+                <div class="istighfar-actions">
+                    <button type="button" class="btn-istighfar" id="istighfarBtn">سبّح / استغفر (+1)</button>
+                    <div class="istighfar-counter" id="istighfarCounter">العداد: 0</div>
+                    <button type="button" class="btn-reset-dhikr" id="resetDhikrBtn">تصفير</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note" id="footerCreditNote">
+            شركة النظام الماسي لتكنولوجيا المعلومات والأنظمة الحاسوبية — عبد الحليم القرعاني | هاتف: 0788644542
+        </div>
+    </div>
+
+    <!-- عنصر صوتي حقيقي لضمان استمرار بطاقة MediaSession على أندرويد Chrome -->
+    <audio id="quranAudioElement" crossorigin="anonymous" preload="auto" playsinline></audio>
+
+    <script>
+        const DEFAULT_CREATOR_TEXT = "شركة النظام الماسي لتكنولوجيا المعلومات والأنظمة الحاسوبية - عبد الحليم القرعاني | هاتف: 0788644542";
+
+        const SURAHS = [
+            { n: 1, name: "الفاتحة", count: 7 }, { n: 2, name: "البقرة", count: 286 }, { n: 3, name: "آل عمران", count: 200 },
+            { n: 4, name: "النساء", count: 176 }, { n: 5, name: "المائدة", count: 120 }, { n: 6, name: "الأنعام", count: 165 },
+            { n: 7, name: "الأعراف", count: 206 }, { n: 8, name: "الأنفال", count: 75 }, { n: 9, name: "التوبة", count: 129 },
+            { n: 10, name: "يونس", count: 109 }, { n: 11, name: "هود", count: 123 }, { n: 12, name: "يوسف", count: 111 },
+            { n: 13, name: "الرعد", count: 43 }, { n: 14, name: "إبراهيم", count: 52 }, { n: 15, name: "الحجر", count: 99 },
+            { n: 16, name: "النحل", count: 128 }, { n: 17, name: "الإسراء", count: 111 }, { n: 18, name: "الكهف", count: 110 },
+            { n: 19, name: "مريم", count: 98 }, { n: 20, name: "طه", count: 135 }, { n: 21, name: "الأنبياء", count: 112 },
+            { n: 22, name: "الحج", count: 78 }, { n: 23, name: "المؤمنون", count: 118 }, { n: 24, name: "النور", count: 64 },
+            { n: 25, name: "الفرقان", count: 77 }, { n: 26, name: "الشعراء", count: 227 }, { n: 27, name: "النمل", count: 93 },
+            { n: 28, name: "القصص", count: 88 }, { n: 29, name: "العنكبوت", count: 69 }, { n: 30, name: "الروم", count: 60 },
+            { n: 31, name: "لقمان", count: 34 }, { n: 32, name: "السجدة", count: 30 }, { n: 33, name: "الأحزاب", count: 73 },
+            { n: 34, name: "سبأ", count: 54 }, { n: 35, name: "فاطر", count: 45 }, { n: 36, name: "يس", count: 83 },
+            { n: 37, name: "الصافات", count: 182 }, { n: 38, name: "ص", count: 88 }, { n: 39, name: "الزمر", count: 75 },
+            { n: 40, name: "غافر", count: 85 }, { n: 41, name: "فصلت", count: 54 }, { n: 42, name: "الشورى", count: 53 },
+            { n: 43, name: "الزخرف", count: 89 }, { n: 44, name: "الدخان", count: 59 }, { n: 45, name: "الجاثية", count: 37 },
+            { n: 46, name: "الأحقاف", count: 35 }, { n: 47, name: "محمد", count: 38 }, { n: 48, name: "الفتح", count: 29 },
+            { n: 49, name: "الحجرات", count: 18 }, { n: 50, name: "ق", count: 45 }, { n: 51, name: "الذاريات", count: 60 },
+            { n: 52, name: "الطور", count: 49 }, { n: 53, name: "النجم", count: 62 }, { n: 54, name: "القمر", count: 55 },
+            { n: 55, name: "الرحمن", count: 78 }, { n: 56, name: "الواقعة", count: 96 }, { n: 57, name: "الحديد", count: 29 },
+            { n: 58, name: "المجادلة", count: 22 }, { n: 59, name: "الحشر", count: 24 }, { n: 60, name: "الممتحنة", count: 13 },
+            { n: 61, name: "الصف", count: 14 }, { n: 62, name: "الجمعة", count: 11 }, { n: 63, name: "المنافقون", count: 11 },
+            { n: 64, name: "التغابن", count: 18 }, { n: 65, name: "الطلاق", count: 12 }, { n: 66, name: "التحريم", count: 12 },
+            { n: 67, name: "الملك", count: 30 }, { n: 68, name: "القلم", count: 52 }, { n: 69, name: "الحاقة", count: 52 },
+            { n: 70, name: "المعارج", count: 44 }, { n: 71, name: "نوح", count: 28 }, { n: 72, name: "الجن", count: 28 },
+            { n: 73, name: "المزمل", count: 20 }, { n: 74, name: "المدثر", count: 56 }, { n: 75, name: "القيامة", count: 40 },
+            { n: 76, name: "الإنسان", count: 31 }, { n: 77, name: "المرسلات", count: 50 }, { n: 78, name: "النبأ", count: 40 },
+            { n: 79, name: "النازعات", count: 46 }, { n: 80, name: "عبس", count: 42 }, { n: 81, name: "التكوير", count: 29 },
+            { n: 82, name: "الانفطار", count: 19 }, { n: 83, name: "المطففين", count: 36 }, { n: 84, name: "الانشقاق", count: 25 },
+            { n: 85, name: "البروج", count: 22 }, { n: 86, name: "الطارق", count: 17 }, { n: 87, name: "الأعلى", count: 19 },
+            { n: 88, name: "الغاشية", count: 26 }, { n: 89, name: "الفجر", count: 30 }, { n: 90, name: "البلد", count: 20 },
+            { n: 91, name: "الشمس", count: 15 }, { n: 92, name: "الليل", count: 21 }, { n: 93, name: "الضحى", count: 11 },
+            { n: 94, name: "الشرح", count: 8 }, { n: 95, name: "التين", count: 8 }, { n: 96, name: "العلق", count: 19 },
+            { n: 97, name: "القدر", count: 5 }, { n: 98, name: "البينة", count: 8 }, { n: 99, name: "الزلزلة", count: 8 },
+            { n: 100, name: "العاديات", count: 11 }, { n: 101, name: "القارعة", count: 11 }, { n: 102, name: "التكاثر", count: 8 },
+            { n: 103, name: "العصر", count: 3 }, { n: 104, name: "الهمزة", count: 9 }, { n: 105, name: "الفيل", count: 5 },
+            { n: 106, name: "قريش", count: 4 }, { n: 107, name: "الماعون", count: 7 }, { n: 108, name: "الكوثر", count: 3 },
+            { n: 109, name: "الكافرون", count: 6 }, { n: 110, name: "النصر", count: 3 }, { n: 111, name: "المسد", count: 5 },
+            { n: 112, name: "الإخلاص", count: 4 }, { n: 113, name: "الفلق", count: 5 }, { n: 114, name: "الناس", count: 6 }
+        ];
+
+        const ISTIGHFAR_LIST = [
+            "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",
+            "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+            "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+            "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+            "سُبْحَانَ اللَّهِ ، وَالْحَمْدُ لِلَّهِ ، وَلَا إِلَهَ إِلَّا اللَّهُ ، وَاللَّهُ أَكْبَرُ",
+            "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ"
+        ];
+
+        const surahSelect = document.getElementById("surahSelect");
+        const reciterSelect = document.getElementById("reciterSelect");
+        const fromAyahInput = document.getElementById("fromAyah");
+        const toAyahInput = document.getElementById("toAyah");
+        const creatorNameInput = document.getElementById("creatorNameInput");
+        const creatorPill = document.getElementById("creatorPill");
+        const footerCreditNote = document.getElementById("footerCreditNote");
+        const resetCreatorBtn = document.getElementById("resetCreatorBtn");
+
+        const bgEffectSelect = document.getElementById("bgEffectSelect");
+        const visualizerStyleSelect = document.getElementById("visualizerStyleSelect");
+        const motionSpeedRange = document.getElementById("motionSpeedRange");
+        const motionSpeedVal = document.getElementById("motionSpeedVal");
+        const bgImageInput = document.getElementById("bgImageInput");
+        const customAudioInput = document.getElementById("customAudioInput");
+
+        const bgColorInput = document.getElementById("bgColorInput");
+        const textColorInput = document.getElementById("textColorInput");
+        const accentColorInput = document.getElementById("accentColorInput");
+        const fontSizeRange = document.getElementById("fontSizeRange");
+        const fontSizeVal = document.getElementById("fontSizeVal");
+        const showTafsirSelect = document.getElementById("showTafsirSelect");
+
+        const aspectRatioSelect = document.getElementById("aspectRatioSelect");
+        const qualitySelect = document.getElementById("qualitySelect");
+        const stageWrapper = document.getElementById("stageWrapper");
+        const canvas = document.getElementById("quranCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const centerPlayOverlay = document.getElementById("centerPlayOverlay");
+        const playPauseBtn = document.getElementById("playPauseBtn");
+        const prevAyahBtn = document.getElementById("prevAyahBtn");
+        const nextAyahBtn = document.getElementById("nextAyahBtn");
+        const fullscreenBtn = document.getElementById("fullscreenBtn");
+        const exitFullscreenBtn = document.getElementById("exitFullscreenBtn");
+        const hudAyahInfo = document.getElementById("hudAyahInfo");
+        const fsPrevBtn = document.getElementById("fsPrevBtn");
+        const fsPlayPauseBtn = document.getElementById("fsPlayPauseBtn");
+        const fsNextBtn = document.getElementById("fsNextBtn");
+
+        const statusText = document.getElementById("statusText");
+        const equalizer = document.getElementById("equalizer");
+        const timeDisplay = document.getElementById("timeDisplay");
+        const timelineTrack = document.getElementById("timelineTrack");
+        const timelineFill = document.getElementById("timelineFill");
+
+        const exportVideoBtn = document.getElementById("exportVideoBtn");
+        const exportBox = document.getElementById("exportBox");
+        const exportStatusText = document.getElementById("exportStatusText");
+        const exportProgressFill = document.getElementById("exportProgressFill");
+        const resultPreview = document.getElementById("resultPreview");
+        const resultMetaBanner = document.getElementById("resultMetaBanner");
+        const exportedVideoPlayer = document.getElementById("exportedVideoPlayer");
+        const downloadFinalLink = document.getElementById("downloadFinalLink");
+        const copyVideoLinkBtn = document.getElementById("copyVideoLinkBtn");
+        const shareVideoBtn = document.getElementById("shareVideoBtn");
+        const actionFeedback = document.getElementById("actionFeedback");
+
+        const istighfarCard = document.getElementById("istighfarCard");
+        const istighfarPhrase = document.getElementById("istighfarPhrase");
+        const istighfarBtn = document.getElementById("istighfarBtn");
+        const istighfarCounter = document.getElementById("istighfarCounter");
+        const nextDhikrBtn = document.getElementById("nextDhikrBtn");
+        const resetDhikrBtn = document.getElementById("resetDhikrBtn");
+
+        const audio = document.getElementById("quranAudioElement");
+
+        let currentSurah = 1;
+        let currentAyah = 1;
+        let surahAyahs = [];
+        let surahTafsir = [];
+        let customBgImage = null;
+        let customAudioUrl = null;
+        let isPlaying = false;
+        let isExporting = false;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let lastExportBlob = null;
+        let lastExportUrl = "";
+        let istighfarCount = 0;
+        let istighfarIndex = 0;
+        let mediaSessionKeepAliveTimer = null;
+
+        let audioCtx = null;
+        let analyser = null;
+        let freqData = null;
+        let mediaSourceNode = null;
+        let streamDestNode = null;
+
+        const stars = Array.from({ length: 45 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            r: 1 + Math.random() * 2.2,
+            speed: 0.15 + Math.random() * 0.45,
+            phase: Math.random() * Math.PI * 2
+        }));
+
+        // التبويبات
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+                document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+                btn.classList.add("active");
+                document.getElementById(btn.dataset.tab).classList.add("active");
+            });
+        });
+
+        // تعبئة الـ 114 سورة كاملة
+        SURAHS.forEach(s => {
+            const opt = document.createElement("option");
+            opt.value = s.n;
+            opt.textContent = `${s.n}. سورة ${s.name} (${s.count} آية)`;
+            surahSelect.appendChild(opt);
+        });
+
+        function formatTime(sec) {
+            if (!isFinite(sec) || sec < 0) return "00:00";
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+
+        function pad3(n) {
+            return String(n).padStart(3, "0");
+        }
+
+        function getSurahName(n) {
+            return (SURAHS.find(s => s.n === Number(n)) || { name: `رقم ${n}` }).name;
+        }
+
+        function getAyahAudioUrl(surahNum, ayahNum, reciter) {
+            if (customAudioUrl) return customAudioUrl;
+            return `https://everyayah.com/data/${reciter}/${pad3(surahNum)}${pad3(ayahNum)}.mp3`;
+        }
+
+        async function fetchSurahContent(surahNum) {
+            try {
+                const [ayahRes, tafsirRes] = await Promise.all([
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-uthmani`),
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/ar.muyassar`)
+                ]);
+                const ayahJson = await ayahRes.json();
+                const tafsirJson = await tafsirRes.json();
+                surahAyahs = ayahJson?.data?.ayahs || [];
+                surahTafsir = tafsirJson?.data?.ayahs || [];
+            } catch (e) {
+                surahAyahs = [];
+                surahTafsir = [];
+            }
+        }
+
+        function getCurrentAyahObj() {
+            return surahAyahs.find(a => a.numberInSurah === currentAyah) || {
+                numberInSurah: currentAyah,
+                text: "جاري تحميل نص الآية..."
+            };
+        }
+
+        function getCurrentTafsirText() {
+            const found = surahTafsir.find(a => a.numberInSurah === currentAyah);
+            return found ? found.text : "";
+        }
+
+        // تحديث الاسم والهاتف على اللوحة والفيديو وإشعار الوسائط
+        function applyCreatorTextEverywhere() {
+            const val = creatorNameInput.value.trim() || DEFAULT_CREATOR_TEXT;
+            creatorPill.textContent = val;
+            footerCreditNote.textContent = val;
+            syncMediaSessionState();
+        }
+
+        // ربط واستمرار بطاقة إشعار الوسائط على أندرويد Chrome مع إظهار نطاق الآيات الكامل والعداد
+        function syncMediaSessionState() {
+            if (!("mediaSession" in navigator)) return;
+            const surahName = getSurahName(currentSurah);
+            const minA = Math.max(1, parseInt(fromAyahInput.value, 10) || 1);
+            const maxA = Math.max(minA, parseInt(toAyahInput.value, 10) || minA);
+            const totalSelected = maxA - minA + 1;
+            const currentIdxInRange = Math.max(1, currentAyah - minA + 1);
+            const reciterLabel = reciterSelect.options[reciterSelect.selectedIndex]?.text || "تلاوة قرآنية";
+            const creatorLabel = creatorNameInput.value.trim() || DEFAULT_CREATOR_TEXT;
+
+            try {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: `سورة ${surahName} • آية ${currentAyah} (من ${minA} إلى ${maxA}) [${currentIdxInRange}/${totalSelected}]`,
+                    artist: `${reciterLabel} — ${totalSelected} آيات محددة`,
+                    album: creatorLabel
+                });
+
+                const activeNow = !audio.paused && !audio.ended;
+                navigator.mediaSession.playbackState = activeNow ? "playing" : "paused";
+
+                if (navigator.mediaSession.setPositionState && isFinite(audio.duration) && audio.duration > 0) {
+                    navigator.mediaSession.setPositionState({
+                        duration: audio.duration,
+                        playbackRate: audio.playbackRate || 1,
+                        position: Math.min(audio.currentTime || 0, audio.duration)
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function startMediaSessionKeepAlive() {
+            stopMediaSessionKeepAlive();
+            mediaSessionKeepAliveTimer = setInterval(() => {
+                if (!audio.paused && !audio.ended && "mediaSession" in navigator) {
+                    try {
+                        navigator.mediaSession.playbackState = "playing";
+                    } catch (e) {}
+                }
+            }, 1500);
+        }
+
+        function stopMediaSessionKeepAlive() {
+            if (mediaSessionKeepAliveTimer) {
+                clearInterval(mediaSessionKeepAliveTimer);
+                mediaSessionKeepAliveTimer = null;
+            }
+        }
+
+        if ("mediaSession" in navigator) {
+            navigator.mediaSession.setActionHandler("play", async () => {
+                await startPlayback(currentAyah);
+            });
+            navigator.mediaSession.setActionHandler("pause", () => {
+                pausePlayback();
+            });
+            navigator.mediaSession.setActionHandler("previoustrack", async () => {
+                await goPrevAyah();
+            });
+            navigator.mediaSession.setActionHandler("nexttrack", async () => {
+                await goNextAyah();
+            });
+            navigator.mediaSession.setActionHandler("stop", () => {
+                pausePlayback();
+                audio.currentTime = 0;
+            });
+        }
+
+        function setupAudioAnalyser() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                if (!mediaSourceNode) {
+                    mediaSourceNode = audioCtx.createMediaElementSource(audio);
+                    analyser = audioCtx.createAnalyser();
+                    analyser.fftSize = 128;
+                    freqData = new Uint8Array(analyser.frequencyBinCount);
+                    streamDestNode = audioCtx.createMediaStreamDestination();
+
+                    mediaSourceNode.connect(analyser);
+                    analyser.connect(audioCtx.destination);
+                    mediaSourceNode.connect(streamDestNode);
+                }
+            } catch (e) {}
+        }
+
+        function updateAspectRatio() {
+            const ratio = aspectRatioSelect.value;
+            stageWrapper.classList.remove("ratio-16-9", "ratio-9-16", "ratio-1-1");
+            if (ratio === "16:9") {
+                canvas.width = 1280;
+                canvas.height = 720;
+                stageWrapper.classList.add("ratio-16-9");
+            } else if (ratio === "1:1") {
+                canvas.width = 1080;
+                canvas.height = 1080;
+                stageWrapper.classList.add("ratio-1-1");
+            } else {
+                canvas.width = 720;
+                canvas.height = 1280;
+                stageWrapper.classList.add("ratio-9-16");
+            }
+        }
+
+        function wrapTextLines(context, text, maxWidth) {
+            const words = String(text || "").split(/\s+/).filter(Boolean);
+            const lines = [];
+            let currentLine = "";
+
+            for (const word of words) {
+                const testLine = currentLine ? `${currentLine} ${word}` : word;
+                if (context.measureText(testLine).width <= maxWidth) {
+                    currentLine = testLine;
+                } else {
+                    if (currentLine) lines.push(currentLine);
+                    currentLine = word;
+                }
+            }
+            if (currentLine) lines.push(currentLine);
+            return lines.length ? lines : [""];
+        }
+
+        function drawFrame(nowMs = performance.now()) {
+            const w = canvas.width;
+            const h = canvas.height;
+            const speed = parseFloat(motionSpeedRange.value) || 1;
+            const t = (nowMs / 1000) * speed;
+
+            ctx.save();
+            ctx.clearRect(0, 0, w, h);
+
+            // خلفية لونية أو صورة
+            ctx.fillStyle = bgColorInput.value || "#070b14";
+            ctx.fillRect(0, 0, w, h);
+
+            if (customBgImage && customBgImage.complete) {
+                const imgRatio = customBgImage.width / customBgImage.height;
+                const canvasRatio = w / h;
+                let dw = w, dh = h, dx = 0, dy = 0;
+                if (imgRatio > canvasRatio) {
+                    dh = h;
+                    dw = h * imgRatio;
+                    dx = (w - dw) / 2;
+                } else {
+                    dw = w;
+                    dh = w / imgRatio;
+                    dy = (h - dh) / 2;
+                }
+                ctx.drawImage(customBgImage, dx, dy, dw, dh);
+                ctx.fillStyle = "rgba(5, 8, 17, 0.58)";
+                ctx.fillRect(0, 0, w, h);
+            }
+
+            // المؤثر البصري
+            const effect = bgEffectSelect.value;
+            const accent = accentColorInput.value || "#f59e0b";
+            if (effect === "stars") {
+                for (const st of stars) {
+                    const alpha = 0.25 + 0.65 * Math.abs(Math.sin(t * st.speed + st.phase));
+                    ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            } else if (effect === "waves") {
+                ctx.strokeStyle = accent;
+                ctx.globalAlpha = 0.22;
+                ctx.lineWidth = 3;
+                for (let row = 0; row < 3; row++) {
+                    ctx.beginPath();
+                    const baseY = h * (0.22 + row * 0.28);
+                    for (let x = 0; x <= w; x += 16) {
+                        const y = baseY + Math.sin(x * 0.012 + t * 2 + row) * 18;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1;
+            } else if (effect === "particles") {
+                for (let i = 0; i < 24; i++) {
+                    const px = ((i * 97 + t * 35) % w + w) % w;
+                    const py = ((i * 149 - t * 22) % h + h) % h;
+                    ctx.fillStyle = accent;
+                    ctx.globalAlpha = 0.25;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 3 + (i % 4), 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+            }
+
+            // إطار زخرفي خفيف
+            const pad = Math.min(w, h) * 0.04;
+            ctx.strokeStyle = accent;
+            ctx.globalAlpha = 0.35;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+            ctx.globalAlpha = 1;
+
+            // العنوان العلوي: اسم السورة ورقم الآية
+            const surahTitle = `سورة ${getSurahName(currentSurah)} — الآية (${currentAyah})`;
+            const headerFontSize = Math.max(20, Math.round(w * 0.032));
+            ctx.font = `800 ${headerFontSize}px Cairo, sans-serif`;
+            ctx.fillStyle = accent;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(surahTitle, w / 2, pad + headerFontSize * 1.4);
+
+            // نص الآية القرآنية
+            const ayahObj = getCurrentAyahObj();
+            const scaleFactor = w / 720;
+            const baseAyahSize = parseInt(fontSizeRange.value, 10) || 42;
+            const ayahFontSize = Math.max(22, Math.round(baseAyahSize * Math.max(0.85, scaleFactor)));
+            ctx.font = `bold ${ayahFontSize}px "Amiri Quran", Amiri, serif`;
+            ctx.fillStyle = textColorInput.value || "#ffffff";
+            ctx.textAlign = "center";
+
+            const maxTextWidth = w - pad * 3.2;
+            const ayahLines = wrapTextLines(ctx, ayahObj.text, maxTextWidth);
+            const lineHeight = ayahFontSize * 1.85;
+            const totalTextHeight = ayahLines.length * lineHeight;
+            let startY = (h - totalTextHeight) / 2 + lineHeight * 0.35;
+
+            if (showTafsirSelect.value === "on") {
+                startY -= h * 0.05;
+            }
+
+            ctx.shadowColor = "rgba(0,0,0,0.75)";
+            ctx.shadowBlur = 10;
+            ayahLines.forEach((line, idx) => {
+                ctx.fillText(line, w / 2, startY + idx * lineHeight);
+            });
+            ctx.shadowBlur = 0;
+
+            // التفسير المختصر إن كان مفعلاً
+            if (showTafsirSelect.value === "on") {
+                const tafsirText = getCurrentTafsirText();
+                if (tafsirText) {
+                    const tafsirSize = Math.max(15, Math.round(w * 0.022));
+                    ctx.font = `600 ${tafsirSize}px Cairo, sans-serif`;
+                    ctx.fillStyle = "rgba(229, 231, 235, 0.88)";
+                    const tafsirLines = wrapTextLines(ctx, tafsirText, maxTextWidth).slice(0, 3);
+                    const tafsirStartY = startY + ayahLines.length * lineHeight + tafsirSize * 1.2;
+                    tafsirLines.forEach((tLine, i) => {
+                        ctx.fillText(tLine, w / 2, tafsirStartY + i * (tafsirSize * 1.45));
+                    });
+                }
+            }
+
+            // الموجة الصوتية
+            const vizStyle = visualizerStyleSelect.value;
+            const vizY = h - pad - Math.max(66, h * 0.095);
+            if (vizStyle !== "none") {
+                const barsCount = 36;
+                const vizWidth = Math.min(w * 0.72, 520);
+                const startX = (w - vizWidth) / 2;
+                const gap = vizWidth / barsCount;
+
+                if (analyser && freqData && !audio.paused) {
+                    analyser.getByteFrequencyData(freqData);
+                }
+
+                if (vizStyle === "bars") {
+                    for (let i = 0; i < barsCount; i++) {
+                        let norm = 0.12;
+                        if (!audio.paused && freqData && freqData.length) {
+                            norm = Math.max(0.1, freqData[i % freqData.length] / 255);
+                        } else if (!audio.paused) {
+                            norm = 0.25 + 0.55 * Math.abs(Math.sin(t * 4 + i * 0.35));
+                        }
+                        const barH = Math.max(6, norm * 42);
+                        ctx.fillStyle = accent;
+                        ctx.globalAlpha = 0.75;
+                        ctx.fillRect(startX + i * gap, vizY - barH / 2, Math.max(3, gap * 0.55), barH);
+                    }
+                    ctx.globalAlpha = 1;
+                } else if (vizStyle === "wave") {
+                    ctx.strokeStyle = accent;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    for (let i = 0; i <= barsCount; i++) {
+                        const x = startX + i * gap;
+                        let amp = 4;
+                        if (!audio.paused && freqData && freqData.length) {
+                            amp = 4 + (freqData[i % freqData.length] / 255) * 24;
+                        } else if (!audio.paused) {
+                            amp = 8 + Math.sin(t * 5 + i * 0.4) * 14;
+                        }
+                        const y = vizY + Math.sin(t * 6 + i * 0.5) * amp;
+                        if (i === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                }
+            }
+
+            // توقيع المنشئ والهاتف أسفل الفيديو مباشرة (يلتف تلقائياً إذا كان طويلاً)
+            const creatorLabel = creatorNameInput.value.trim() || DEFAULT_CREATOR_TEXT;
+            const footerSize = Math.max(12, Math.round(w * 0.0175));
+            ctx.font = `700 ${footerSize}px Cairo, sans-serif`;
+            ctx.fillStyle = "rgba(251, 191, 36, 0.92)";
+            const footerLines = wrapTextLines(ctx, creatorLabel, w - pad * 2.4).slice(0, 2);
+            const footerLineH = footerSize * 1.35;
+            footerLines.forEach((fLine, idx) => {
+                const yPos = h - pad * 0.55 - (footerLines.length - 1 - idx) * footerLineH;
+                ctx.fillText(fLine, w / 2, yPos);
+            });
+
+            ctx.restore();
+            requestAnimationFrame(drawFrame);
+        }
+
+        function refreshUIControls() {
+            const active = !audio.paused && !audio.ended;
+            isPlaying = active;
+            playPauseBtn.textContent = active ? "⏸ إيقاف مؤقت" : "▶ تشغيل المعاينة";
+            playPauseBtn.className = active ? "btn btn-pause" : "btn btn-play";
+            fsPlayPauseBtn.textContent = active ? "⏸ إيقاف" : "▶ تشغيل";
+            centerPlayOverlay.classList.toggle("hidden", active);
+            equalizer.classList.toggle("playing", active);
+
+            const label = `سورة ${getSurahName(currentSurah)} — آية ${currentAyah}`;
+            hudAyahInfo.textContent = label;
+            if (active) {
+                statusText.textContent = `جاري التشغيل: ${label}`;
+            } else if (statusText.textContent.startsWith("جاري التشغيل")) {
+                statusText.textContent = "تم الإيقاف المؤقت";
+            }
+            syncMediaSessionState();
+        }
+
+        async function startPlayback(ayahNum = currentAyah) {
+            const minA = Math.max(1, parseInt(fromAyahInput.value, 10) || 1);
+            const maxA = Math.max(minA, parseInt(toAyahInput.value, 10) || minA);
+            currentAyah = Math.min(Math.max(ayahNum, minA), maxA);
+
+            if (!surahAyahs.length || surahAyahs[0]?.surah?.number !== currentSurah) {
+                await fetchSurahContent(currentSurah);
+            }
+
+            setupAudioAnalyser();
+
+            const targetUrl = getAyahAudioUrl(currentSurah, currentAyah, reciterSelect.value);
+            if (audio.src !== targetUrl) {
+                audio.src = targetUrl;
+                audio.load();
+            }
+
+            syncMediaSessionState();
+            startMediaSessionKeepAlive();
+
+            try {
+                await audio.play();
+                refreshUIControls();
+            } catch (err) {
+                statusText.textContent = "اضغط تشغيل مرة أخرى للسماح بالصوت في المتصفح";
+                refreshUIControls();
+            }
+        }
+
+        function pausePlayback() {
+            audio.pause();
+            stopMediaSessionKeepAlive();
+            refreshUIControls();
+        }
+
+        async function goPrevAyah() {
+            const minA = Math.max(1, parseInt(fromAyahInput.value, 10) || 1);
+            if (currentAyah > minA) {
+                await startPlayback(currentAyah - 1);
+            }
+        }
+
+        async function goNextAyah() {
+            const maxA = Math.max(1, parseInt(toAyahInput.value, 10) || 1);
+            if (currentAyah < maxA) {
+                await startPlayback(currentAyah + 1);
+            } else {
+                pausePlayback();
+                statusText.textContent = "اكتملت تلاوة النطاق المحدد";
+            }
+        }
+
+        audio.addEventListener("playing", () => {
+            syncMediaSessionState();
+            startMediaSessionKeepAlive();
+            refreshUIControls();
+        });
+
+        audio.addEventListener("pause", () => {
+            refreshUIControls();
+        });
+
+        audio.addEventListener("ended", async () => {
+            const maxA = Math.max(1, parseInt(toAyahInput.value, 10) || 1);
+            if (currentAyah < maxA) {
+                await startPlayback(currentAyah + 1);
+            } else {
+                stopMediaSessionKeepAlive();
+                refreshUIControls();
+                statusText.textContent = "انتهت تلاوة الآيات المختارة";
+                if (isExporting && mediaRecorder && mediaRecorder.state === "recording") {
+                    setTimeout(() => {
+                        if (mediaRecorder && mediaRecorder.state === "recording") {
+                            mediaRecorder.stop();
+                        }
+                    }, 350);
+                }
+            }
+        });
+
+        audio.addEventListener("timeupdate", () => {
+            const dur = audio.duration || 0;
+            const cur = audio.currentTime || 0;
+            timeDisplay.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+            const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+            timelineFill.style.width = `${pct}%`;
+            if ("mediaSession" in navigator && navigator.mediaSession.setPositionState && isFinite(dur) && dur > 0) {
+                try {
+                    navigator.mediaSession.setPositionState({
+                        duration: dur,
+                        playbackRate: audio.playbackRate || 1,
+                        position: Math.min(cur, dur)
+                    });
+                } catch (e) {}
+            }
+        });
+
+        timelineTrack.addEventListener("click", (e) => {
+            if (!audio.duration || !isFinite(audio.duration)) return;
+            const rect = timelineTrack.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            audio.currentTime = ratio * audio.duration;
+        });
+
+        centerPlayOverlay.addEventListener("click", () => startPlayback(currentAyah));
+        playPauseBtn.addEventListener("click", () => {
+            if (audio.paused) startPlayback(currentAyah);
+            else pausePlayback();
+        });
+        fsPlayPauseBtn.addEventListener("click", () => {
+            if (audio.paused) startPlayback(currentAyah);
+            else pausePlayback();
+        });
+        prevAyahBtn.addEventListener("click", goPrevAyah);
+        nextAyahBtn.addEventListener("click", goNextAyah);
+        fsPrevBtn.addEventListener("click", goPrevAyah);
+        fsNextBtn.addEventListener("click", goNextAyah);
+
+        // ملء الشاشة
+        function setCinemaFullscreen(enable) {
+            stageWrapper.classList.toggle("cinema-fullscreen", enable);
+            fullscreenHud.classList.toggle("visible", enable);
+            fullscreenBottomControls.classList.toggle("visible", enable);
+        }
+
+        fullscreenBtn.addEventListener("click", async () => {
+            setCinemaFullscreen(true);
+            try {
+                if (stageWrapper.requestFullscreen) {
+                    await stageWrapper.requestFullscreen();
+                }
+            } catch (e) {}
+        });
+
+        exitFullscreenBtn.addEventListener("click", async () => {
+            setCinemaFullscreen(false);
+            try {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    await document.exitFullscreen();
+                }
+            } catch (e) {}
+        });
+
+        // أحداث الإعدادات
+        surahSelect.addEventListener("change", async () => {
+            currentSurah = parseInt(surahSelect.value, 10) || 1;
+            const info = SURAHS.find(s => s.n === currentSurah);
+            fromAyahInput.value = 1;
+            toAyahInput.value = info ? info.count : 7;
+            currentAyah = 1;
+            await fetchSurahContent(currentSurah);
+            syncMediaSessionState();
+            if (!audio.paused) {
+                await startPlayback(1);
+            }
+        });
+
+        reciterSelect.addEventListener("change", async () => {
+            customAudioUrl = null;
+            syncMediaSessionState();
+            if (!audio.paused) {
+                await startPlayback(currentAyah);
+            }
+        });
+
+        fromAyahInput.addEventListener("change", () => {
+            const minA = Math.max(1, parseInt(fromAyahInput.value, 10) || 1);
+            fromAyahInput.value = minA;
+            if (currentAyah < minA) currentAyah = minA;
+            syncMediaSessionState();
+        });
+
+        toAyahInput.addEventListener("change", () => {
+            const minA = Math.max(1, parseInt(fromAyahInput.value, 10) || 1);
+            const maxA = Math.max(minA, parseInt(toAyahInput.value, 10) || minA);
+            toAyahInput.value = maxA;
+            if (currentAyah > maxA) currentAyah = maxA;
+        });
+
+        motionSpeedRange.addEventListener("input", () => {
+            motionSpeedVal.textContent = `${parseFloat(motionSpeedRange.value).toFixed(1)}x`;
+        });
+
+        fontSizeRange.addEventListener("input", () => {
+            fontSizeVal.textContent = `${fontSizeRange.value}px`;
+        });
+
+        aspectRatioSelect.addEventListener("change", updateAspectRatio);
+
+        creatorNameInput.addEventListener("input", applyCreatorTextEverywhere);
+
+        resetCreatorBtn.addEventListener("click", () => {
+            creatorNameInput.value = DEFAULT_CREATOR_TEXT;
+            applyCreatorTextEverywhere();
+        });
+
+        bgImageInput.addEventListener("change", (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    customBgImage = img;
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        customAudioInput.addEventListener("change", (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+            customAudioUrl = URL.createObjectURL(file);
+            if (!audio.paused) {
+                startPlayback(currentAyah);
+            }
+        });
+
+        // سبحة الاستغفار والأذكار
+        istighfarBtn.addEventListener("click", () => {
+            istighfarCount += 1;
+            istighfarCounter.textContent = `العداد: ${istighfarCount}`;
+            istighfarCard.classList.add("pulse-glow");
+            setTimeout(() => istighfarCard.classList.remove("pulse-glow"), 220);
+
+            if (istighfarCount % 10 === 0) {
+                istighfarIndex = (istighfarIndex + 1) % ISTIGHFAR_LIST.length;
+                istighfarPhrase.textContent = ISTIGHFAR_LIST[istighfarIndex];
+            }
+        });
+
+        nextDhikrBtn.addEventListener("click", () => {
+            istighfarIndex = (istighfarIndex + 1) % ISTIGHFAR_LIST.length;
+            istighfarPhrase.textContent = ISTIGHFAR_LIST[istighfarIndex];
+        });
+
+        resetDhikrBtn.addEventListener("click", () => {
+            istighfarCount = 0;
+            istighfarCounter.textContent = "العداد: 0";
+        });
+
+        // إصلاح ترويسة مدة الفيديو في ملفات WebM حتى يظهر العداد الصحيح (مثل 00:03 أو 00:25) في المعرض والمشغلات بدل 00:00
+        async function fixWebmDurationHeader(blob, durationMs) {
+            if (!blob || !blob.type.includes("webm") || !isFinite(durationMs) || durationMs <= 0) {
+                return blob;
+            }
+            try {
+                const buffer = await blob.arrayBuffer();
+                const bytes = new Uint8Array(buffer);
+                // البحث عن عنصر Segment Info (0x15, 0x49, 0xA9, 0x66) ثم TimecodeScale (0x2A, 0xD7, 0xB1)
+                let infoPos = -1;
+                const searchLimit = Math.min(bytes.length - 16, 4096);
+                for (let i = 0; i < searchLimit; i++) {
+                    if (bytes[i] === 0x15 && bytes[i + 1] === 0x49 && bytes[i + 2] === 0xA9 && bytes[i + 3] === 0x66) {
+                        infoPos = i;
+                        break;
+                    }
+                }
+                if (infoPos === -1) return blob;
+
+                // التحقق إن كانت Duration (0x44, 0x89) موجودة مسبقاً
+                for (let i = infoPos; i < Math.min(bytes.length - 12, infoPos + 200); i++) {
+                    if (bytes[i] === 0x44 && bytes[i + 1] === 0x89) {
+                        const sizeByte = bytes[i + 2];
+                        if (sizeByte === 0x88) {
+                            const dv = new DataView(buffer);
+                            dv.setFloat64(i + 3, durationMs, false);
+                            return new Blob([buffer], { type: blob.type });
+                        } else if (sizeByte === 0x84) {
+                            const dv = new DataView(buffer);
+                            dv.setFloat32(i + 3, durationMs, false);
+                            return new Blob([buffer], { type: blob.type });
+                        }
+                    }
+                }
+
+                // حقن عنصر Duration (0x44 0x89 0x88 + Float64) مباشرة بعد ترويسة Segment Info
+                const infoHeaderLen = 5; // 4 bytes ID + 1 byte VINT size
+                const insertAt = infoPos + infoHeaderLen;
+                const oldVint = bytes[infoPos + 4];
+                if ((oldVint & 0x80) !== 0) {
+                    const oldSize = oldVint & 0x7F;
+                    const newSize = oldSize + 11;
+                    if (newSize <= 126) {
+                        const durChunk = new Uint8Array(11);
+                        durChunk[0] = 0x44;
+                        durChunk[1] = 0x89;
+                        durChunk[2] = 0x88;
+                        new DataView(durChunk.buffer).setFloat64(3, durationMs, false);
+
+                        const patched = new Uint8Array(bytes.length + 11);
+                        patched.set(bytes.subarray(0, insertAt), 0);
+                        patched[infoPos + 4] = 0x80 | newSize;
+                        patched.set(durChunk, insertAt);
+                        patched.set(bytes.subarray(insertAt), insertAt + 11);
+                        return new Blob([patched], { type: blob.type });
+                    }
+                }
+            } catch (e) {}
+            return blob;
+        }
+
+        // تصدير الفيديو
+        function pickSupportedMimeType() {
+            const candidates = [
+                "video/mp4;codecs=avc1,mp4a.40.2",
+                "video/mp4",
+                "video/webm;codecs=vp9,opus",
+                "video/webm;codecs=vp8,opus",
+                "video/webm"
+            ];
+            for (const m of candidates) {
+                if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) {
+                    return m;
+                }
+            }
+            return "";
+        }
+
+        async function startVideoExport() {
+            if (isExporting) {
+                if (mediaRecorder && mediaRecorder.state === "recording") {
+                    mediaRecorder.stop();
+                }
+                return;
+            }
+
+            const mimeType = pickSupportedMimeType();
+            if (!window.MediaRecorder || !mimeType) {
+                alert("متصفحك لا يدعم تسجيل الفيديو المباشر من Canvas. جرّب متصفح Chrome المحدث.");
+                return;
+            }
+
+            const startAyah = Math.max(1, parseInt(fromAyahInput.value, 10) || 1);
+            const endAyah = Math.max(startAyah, parseInt(toAyahInput.value, 10) || startAyah);
+            const totalAyahsToRecord = endAyah - startAyah + 1;
+
+            isExporting = true;
+            recordedChunks = [];
+            const recordStartTime = performance.now();
+
+            resultPreview.classList.remove("active");
+            exportBox.classList.add("active");
+            exportVideoBtn.textContent = "⏹ إيقاف وحفظ التسجيل الآن";
+            exportVideoBtn.classList.add("recording");
+            exportStatusText.textContent = `جاري تسجيل (${totalAyahsToRecord} آيات: من ${startAyah} إلى ${endAyah})... 00:00`;
+            exportProgressFill.style.width = "8%";
+
+            setupAudioAnalyser();
+            const fps = qualitySelect.value === "high" ? 30 : 24;
+            const canvasStream = canvas.captureStream(fps);
+            const combinedTracks = [...canvasStream.getVideoTracks()];
+
+            if (streamDestNode && streamDestNode.stream) {
+                streamDestNode.stream.getAudioTracks().forEach(tr => combinedTracks.push(tr));
+            }
+
+            const finalStream = new MediaStream(combinedTracks);
+            mediaRecorder = new MediaRecorder(finalStream, { mimeType });
+
+            mediaRecorder.ondataavailable = (ev) => {
+                if (ev.data && ev.data.size > 0) {
+                    recordedChunks.push(ev.data);
+                }
+            };
+
+            mediaRecorder.onstop = async () => {
+                isExporting = false;
+                const elapsedMs = Math.max(1000, performance.now() - recordStartTime);
+                const formattedDur = formatTime(elapsedMs / 1000);
+
+                exportVideoBtn.textContent = "🎬 تصدير وحفظ الفيديو";
+                exportVideoBtn.classList.remove("recording");
+                exportProgressFill.style.width = "100%";
+                exportStatusText.textContent = `اكتمل تجهيز الفيديو بنجاح! المدة الفعلية: ${formattedDur}`;
+
+                if (lastExportUrl) URL.revokeObjectURL(lastExportUrl);
+                const ext = mimeType.includes("mp4") ? "mp4" : "webm";
+                const rawBlob = new Blob(recordedChunks, { type: mimeType });
+                lastExportBlob = await fixWebmDurationHeader(rawBlob, elapsedMs);
+                lastExportUrl = URL.createObjectURL(lastExportBlob);
+
+                exportedVideoPlayer.src = lastExportUrl;
+                exportedVideoPlayer.onloadedmetadata = () => {
+                    if (isFinite(exportedVideoPlayer.duration) && exportedVideoPlayer.duration > 0) {
+                        const realDur = formatTime(exportedVideoPlayer.duration);
+                        resultMetaBanner.textContent = `سورة ${getSurahName(currentSurah)} (من آية ${startAyah} إلى ${endAyah}) • المدة: ${realDur} • الحجم: ${(lastExportBlob.size / (1024 * 1024)).toFixed(2)} MB`;
+                    }
+                };
+
+                downloadFinalLink.href = lastExportUrl;
+                downloadFinalLink.download = `quran-surah-${currentSurah}-ayah-${startAyah}-to-${endAyah}.${ext}`;
+                resultMetaBanner.textContent = `سورة ${getSurahName(currentSurah)} (من آية ${startAyah} إلى ${endAyah}) • المدة: ${formattedDur} • الحجم: ${(lastExportBlob.size / (1024 * 1024)).toFixed(2)} MB`;
+                resultPreview.classList.add("active");
+            };
+
+            mediaRecorder.start(250);
+            await startPlayback(startAyah);
+
+            const progressTimer = setInterval(() => {
+                if (!isExporting) {
+                    clearInterval(progressTimer);
+                    return;
+                }
+                const elapsedSec = (performance.now() - recordStartTime) / 1000;
+                const doneCount = Math.max(1, currentAyah - startAyah + 1);
+                const pct = Math.min(95, Math.round(((doneCount - 0.5) / totalAyahsToRecord) * 100));
+                exportProgressFill.style.width = `${Math.max(10, pct)}%`;
+                exportStatusText.textContent = `جاري تسجيل الآية ${currentAyah} من ${endAyah} (${doneCount}/${totalAyahsToRecord}) • مدة التسجيل: ${formatTime(elapsedSec)}`;
+            }, 500);
+        }
+
+        exportVideoBtn.addEventListener("click", startVideoExport);
+
+        copyVideoLinkBtn.addEventListener("click", async () => {
+            if (!lastExportUrl) return;
+            try {
+                await navigator.clipboard.writeText(lastExportUrl);
+                actionFeedback.textContent = "تم نسخ رابط الفيديو المؤقت في هذه الجلسة.";
+            } catch (e) {
+                actionFeedback.textContent = "استخدم زر تحميل الفيديو لحفظ الملف مباشرة على جهازك.";
+            }
+        });
+
+        shareVideoBtn.addEventListener("click", async () => {
+            if (!lastExportBlob) return;
+            try {
+                const file = new File([lastExportBlob], downloadFinalLink.download, { type: lastExportBlob.type });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        title: `سورة ${getSurahName(currentSurah)}`,
+                        files: [file]
+                    });
+                    actionFeedback.textContent = "تمت مشاركة الفيديو بنجاح.";
+                } else {
+                    actionFeedback.textContent = "المشاركة المباشرة غير مدعومة هنا؛ حمّل الفيديو ثم شاركه.";
+                }
+            } catch (e) {
+                actionFeedback.textContent = "تم إلغاء المشاركة أو تعذّر إتمامها.";
+            }
+        });
+
+        (async function initApp() {
+            updateAspectRatio();
+            applyCreatorTextEverywhere();
+            currentSurah = parseInt(surahSelect.value, 10) || 1;
+            const info = SURAHS.find(s => s.n === currentSurah);
+            if (info) toAyahInput.value = info.count;
+            await fetchSurahContent(currentSurah);
+            syncMediaSessionState();
+            requestAnimationFrame(drawFrame);
+        })();
+    </script>
+</body>
+</html>
